@@ -22,22 +22,25 @@ echo "============================"
 # Sync without -j flags (ServerHive auto-scales CPU threads)
 repo sync --force-sync --no-clone-bundle --no-tags
 
+# Pull Git LFS binaries to avoid smudge/corrupt prebuilt errors
+repo forall -c 'git lfs pull'
+
 # Export
 export BUILD_USERNAME=prabhu
 export BUILD_HOSTNAME=serverhive
 export TZ="Asia/Kolkata"
 echo "======= Export Done ======"
 
-# Set up build environment
-. build/envsetup.sh
+# Set up build environment (run in a fresh shell/Byobu window)
+source build/envsetup.sh
 echo "====== Envsetup Done ======="
 
 # Set up device target
 breakfast stone
 echo "============="
 
-# Install clean
-m installclean
+# Fast clean (recommended in ServerHive guide)
+mka installclean
 
-# Build ROM (no -j flag)
-m bacon
+# Build ROM (use mka/brunch, no -j flag)
+mka bacon
